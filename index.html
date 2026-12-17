@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Karnika Panoriya | .NET Backend & Microservices Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --bg-elevated: #111827;
+      --card: #131c2e;
+      --card-hover: #182338;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-accent: rgba(56, 189, 248, 0.35);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-soft: #cbd5e1;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-glow: rgba(56, 189, 248, 0.15);
+      --green: #34d399;
+      --radius: 16px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    code, pre, .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Background Glow */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.08), transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(129, 140, 248, 0.08), transparent 40%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(11, 15, 25, 0.8);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    nav a {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    .nav-cta {
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: var(--accent-glow);
+      border: 1px solid var(--border-accent);
+      color: var(--accent) !important;
+      font-weight: 600 !important;
+    }
+
+    .nav-cta:hover {
+      background: rgba(56, 189, 248, 0.25);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.2rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 90px 0 70px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      color: var(--green);
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 22px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: var(--text-soft);
+      max-width: 600px;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #0284c7);
+      color: #0b0f19;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(56, 189, 248, 0.25);
+    }
+
+    .btn-secondary {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-accent);
+      background: var(--card-hover);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Code Card */
+    .code-card {
+      background: #0d1322;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .dot-r { background: #f87171; }
+    .dot-y { background: #fbbf24; }
+    .dot-g { background: #34d399; }
+
+    .code-filename {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .code-body {
+      padding: 20px;
+      font-size: 0.82rem;
+      line-height: 1.7;
+      overflow-x: auto;
+      color: #e2e8f0;
+    }
+
+    .kw { color: #c084fc; }
+    .tp { color: #38bdf8; }
+    .st { color: #34d399; }
+    .num { color: #fbbf24; }
+    .cm { color: #64748b; }
+
+    /* Stats Strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 80px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      text-align: center;
+      transition: border-color 0.2s;
+    }
+
+    .stat-card:hover {
+      border-color: var(--border-accent);
+    }
+
+    .stat-number {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
+    }
+
+    .section-eyebrow {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 36px;
+    }
+
+    /* Timeline Experience */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .exp-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .exp-card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-2px);
+    }
+
+    .exp-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .exp-role {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .exp-company {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.96rem;
+      margin-top: 2px;
+    }
+
+    .exp-date {
+      font-size: 0.85rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      white-space: nowrap;
+    }
+
+    .exp-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .exp-list li {
+      position: relative;
+      padding-left: 20px;
+      color: var(--text-soft);
+      font-size: 0.95rem;
+    }
+
+    .exp-list li::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 4px 11px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      color: #bae6fd;
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--border-accent);
+      background: var(--card-hover);
+      transform: translateY(-3px);
+    }
+
+    .project-category {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-2);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    .project-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .project-card p {
+      font-size: 0.93rem;
+      color: var(--text-soft);
+      margin-bottom: 18px;
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .skill-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .skill-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    /* Education & Certs */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .edu-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .edu-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .edu-sub {
+      color: var(--text-soft);
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+    }
+
+    .edu-meta {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Contact */
+    .contact-box {
+      background: linear-gradient(135deg, rgba(19, 28, 46, 0.95), rgba(15, 23, 42, 0.95));
+      border: 1px solid var(--border-accent);
+      border-radius: 20px;
+      padding: 48px 32px;
+      text-align: center;
+    }
+
+    .contact-box h2 {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .contact-box p {
+      color: var(--text-soft);
+      max-width: 560px;
+      margin: 0 auto 28px;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      margin-top: 40px;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 60px;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .projects-grid,
+      .skills-grid,
+      .edu-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        background: var(--bg-elevated);
+        padding: 20px;
+        border-bottom: 1px solid var(--border);
+        gap: 16px;
+      }
+      nav.open {
+        display: flex;
+      }
+      .mobile-menu-btn {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#home" class="logo">Karnika<span>.</span></a>
+      <button class="mobile-menu-btn" id="menuBtn" aria-label="Toggle Menu">☰</button>
+      <nav id="navMenu">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Tech Stack</a>
+        <a href="#education">Education</a>
+        <a href="#contact" class="nav-cta">Let's Talk</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section id="home" class="hero">
+      <div>
+        <div class="status-badge">
+          <span class="status-dot"></span>
+          Open to .NET & Backend Opportunities
+        </div>
+        <h1>Hi, I'm <span class="gradient-text">Karnika Panoriya</span></h1>
+        <p>
+          Software Development Engineer with <strong>4+ years</strong> of experience building scalable enterprise backend systems, RESTful APIs, and distributed microservices using <strong>C#</strong>, <strong>ASP.NET Core (.NET 8)</strong>, <strong>Clean Architecture</strong>, <strong>DDD</strong>, <strong>SQL Server</strong>, and <strong>Azure</strong>.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">View My Work ↓</a>
+          <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+          <a href="Karnika_Panoriya_Resume.pdf" class="btn btn-secondary" download>Resume ↗</a>
+        </div>
+        <div class="hero-meta">
+          <span>📍 Bhopal, India</span>
+          <span>✉️ karnikapanoriya1@gmail.com</span>
+          <span>📞 +91 6264514974</span>
+        </div>
+      </div>
+
+      <!-- C# Developer Card -->
+      <div class="code-card">
+        <div class="code-header">
+          <div class="dots">
+            <span class="dot dot-r"></span>
+            <span class="dot dot-y"></span>
+            <span class="dot dot-g"></span>
+          </div>
+          <span class="code-filename mono">KarnikaPanoriya.cs</span>
+        </div>
+        <pre class="code-body"><code><span class="kw">public sealed class</span> <span class="tp">KarnikaPanoriya</span> : <span class="tp">SoftwareEngineer</span>
+{
+    <span class="kw">public string</span> Role => <span class="st">".NET Backend / Microservices"</span>;
+    <span class="kw">public string</span> Experience => <span class="st">"4+ Years"</span>;
+    <span class="kw">public string</span>[] Architecture => [
+        <span class="st">"Clean Architecture"</span>,
+        <span class="st">"Domain-Driven Design (DDD)"</span>,
+        <span class="st">"Microservices"</span>, <span class="st">"SOLID"</span>
+    ];
+    <span class="kw">public string</span>[] Stack => [
+        <span class="st">"C#"</span>, <span class="st">".NET 8"</span>, <span class="st">"EF Core"</span>,
+        <span class="st">"Dapper"</span>, <span class="st">"SQL Server"</span>,
+        <span class="st">"Azure"</span>, <span class="st">"Docker"</span>, <span class="st">"Kubernetes"</span>
+    ];
+    <span class="kw">public bool</span> OpenToWork => <span class="num">true</span>;
+}</code></pre>
+      </div>
+    </section>
+
+    <!-- Stats Strip -->
+    <div id="about" class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number">4+</div>
+        <div class="stat-label">Years of Experience</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">15+</div>
+        <div class="stat-label">Microservices Owned</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">40+</div>
+        <div class="stat-label">Production Features</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">300K+</div>
+        <div class="stat-label">US Loan Records Handled</div>
+      </div>
+    </div>
+
+    <!-- Experience -->
+    <section id="experience">
+      <div class="section-eyebrow">01 · Career</div>
+      <h2 class="section-title">Professional Experience</h2>
+      <div class="timeline">
+        <article class="exp-card">
+          <div class="exp-top">
+            <div>
+              <h3 class="exp-role">Software Developer</h3>
+              <div class="exp-company">Asar Green Kabadi Pvt. Ltd. (The Kabadiwala) · Bhopal</div>
+            </div>
+            <span class="exp-date">Jun 2023 – Present</span>
+          </div>
+          <ul class="exp-list">
+            <li>Owned end-to-end backend development across <strong>15+ Microservices</strong> for The Kabadiwala, Partner Platform, Deposit Refund System (DRS), and Admin Portal.</li>
+            <li>Designed and implemented scalable RESTful APIs and microservices using <strong>ASP.NET Core (.NET 8)</strong>, EF Core, Dapper, and SQL Server following Clean Architecture, DDD, and SOLID principles.</li>
+            <li>Integrated third-party platforms including <strong>Razorpay Payment Gateway</strong>, <strong>Exotel Calling APIs</strong>, <strong>Interakt WhatsApp Business API</strong>, MSG91 SMS Gateway, and Azure Blob Storage.</li>
+            <li>Managed SQL Server queries, stored procedures, and data access layers using Dapper and Entity Framework Core across high-usage business workflows.</li>
+            <li>Developed asynchronous background services, scheduled jobs, and event-driven workflows for automated pickup processing, fine settlements, and notifications.</li>
+            <li>Maintained automated unit tests with <strong>xUnit</strong> and <strong>Moq</strong>, and collaborated in Agile sprints to deliver <strong>40+ production features</strong>.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">C#</span>
+            <span class="tag">.NET 8</span>
+            <span class="tag">Microservices</span>
+            <span class="tag">Clean Architecture</span>
+            <span class="tag">DDD</span>
+            <span class="tag">EF Core</span>
+            <span class="tag">Dapper</span>
+            <span class="tag">SQL Server</span>
+            <span class="tag">Azure</span>
+            <span class="tag">Docker</span>
+            <span class="tag">Kubernetes</span>
+            <span class="tag">xUnit</span>
+          </div>
+        </article>
+
+        <article class="exp-card">
+          <div class="exp-top">
+            <div>
+              <h3 class="exp-role">Junior Software Developer</h3>
+              <div class="exp-company">Potomac Technology · Indore</div>
+            </div>
+            <span class="exp-date">Feb 2022 – Feb 2023</span>
+          </div>
+          <ul class="exp-list">
+            <li>Developed and maintained <strong>RSERVE</strong>, an enterprise desktop application for Rushmore Call Center Agents enabling access to <strong>300K+ US mortgage loan records</strong>.</li>
+            <li>Built responsive user interfaces with <strong>Angular 7</strong> and scalable backend services using <strong>ASP.NET Core 2.2</strong>.</li>
+            <li>Designed and maintained high-volume databases using <strong>SQL Server 2017</strong> and <strong>Vertica</strong> for mortgage and borrower data storage and retrieval.</li>
+            <li>Collaborated in an Agile/Scrum team using JIRA and Git for sprint planning, task tracking, bug fixing, and version control.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">ASP.NET Core 2.2</span>
+            <span class="tag">Angular 7</span>
+            <span class="tag">SQL Server 2017</span>
+            <span class="tag">Vertica</span>
+            <span class="tag">JIRA</span>
+            <span class="tag">Git</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Projects / Systems -->
+    <section id="projects">
+      <div class="section-eyebrow">02 · Key Systems</div>
+      <h2 class="section-title">Featured Systems & Architecture</h2>
+      <div class="projects-grid">
+        <article class="project-card">
+          <div>
+            <div class="project-category">Distributed Backend · Waste Tech</div>
+            <h3>The Kabadiwala & Partner Ecosystem</h3>
+            <p>End-to-end backend across 15+ microservices handling pickup operations, partner management, payment processing, and admin workflows with Clean Architecture and Domain-Driven Design.</p>
+          </div>
+          <div class="tags">
+            <span class="tag">.NET 8</span>
+            <span class="tag">Microservices</span>
+            <span class="tag">DDD</span>
+            <span class="tag">SQL Server</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <div class="project-category">Integrations · Payments & Comms</div>
+            <h3>Third-Party Gateway & Notification Hub</h3>
+            <p>Built reliable integrations for Razorpay Payment Gateway, Exotel Calling APIs, Interakt WhatsApp Business API, MSG91 SMS Gateway, and Azure Blob Storage for enterprise workflows.</p>
+          </div>
+          <div class="tags">
+            <span class="tag">Razorpay</span>
+            <span class="tag">Exotel</span>
+            <span class="tag">Interakt</span>
+            <span class="tag">Azure Blob</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <div class="project-category">Automation · Event-Driven</div>
+            <h3>Deposit Refund System (DRS) & Workers</h3>
+            <p>Asynchronous background services, scheduled cron jobs, and event-driven workflows automating pickup processing, organisation unit fine settlements, and customer notifications.</p>
+          </div>
+          <div class="tags">
+            <span class="tag">Background Services</span>
+            <span class="tag">Cron Jobs</span>
+            <span class="tag">Docker</span>
+            <span class="tag">Kubernetes</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <div class="project-category">Enterprise · US Mortgage</div>
+            <h3>RSERVE Call Center Platform</h3>
+            <p>Legacy mortgage modernization platform serving Rushmore Call Center Agents with fast access to 300K+ US mortgage loan records across SQL Server 2017 and Vertica.</p>
+          </div>
+          <div class="tags">
+            <span class="tag">ASP.NET Core</span>
+            <span class="tag">Angular 7</span>
+            <span class="tag">SQL Server</span>
+            <span class="tag">Vertica</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Tech Stack -->
+    <section id="skills">
+      <div class="section-eyebrow">03 · Skills</div>
+      <h2 class="section-title">Technology Stack</h2>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3>Backend & Architecture</h3>
+          <div class="tags">
+            <span class="tag">C#</span>
+            <span class="tag">ASP.NET Core (.NET 8)</span>
+            <span class="tag">Web API</span>
+            <span class="tag">Microservices</span>
+            <span class="tag">Clean Architecture</span>
+            <span class="tag">DDD</span>
+            <span class="tag">SOLID</span>
+            <span class="tag">EF Core</span>
+            <span class="tag">Dapper</span>
+            <span class="tag">LINQ</span>
+            <span class="tag">SignalR</span>
+            <span class="tag">xUnit</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <h3>Cloud, DevOps & Data</h3>
+          <div class="tags">
+            <span class="tag">Microsoft Azure</span>
+            <span class="tag">Docker</span>
+            <span class="tag">Kubernetes</span>
+            <span class="tag">Azure DevOps</span>
+            <span class="tag">CI/CD</span>
+            <span class="tag">SQL Server</span>
+            <span class="tag">SSMS</span>
+            <span class="tag">Vertica</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <h3>Frontend & Tools</h3>
+          <div class="tags">
+            <span class="tag">Angular</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">Git & GitHub</span>
+            <span class="tag">Swagger</span>
+            <span class="tag">Postman</span>
+            <span class="tag">Visual Studio</span>
+            <span class="tag">VS Code</span>
+            <span class="tag">JIRA</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Certifications -->
+    <section id="education">
+      <div class="section-eyebrow">04 · Academics & Learning</div>
+      <h2 class="section-title">Education & Certifications</h2>
+      <div class="edu-grid">
+        <div class="edu-card">
+          <h3>B.Tech in Computer Science</h3>
+          <div class="edu-sub">Acropolis Institute of Technology and Research, Indore</div>
+          <div class="edu-meta">2019 – 2022 · CGPA: 8.01</div>
+        </div>
+        <div class="edu-card">
+          <h3>Diploma in Computer Science</h3>
+          <div class="edu-sub">Ujjain Polytechnic College</div>
+          <div class="edu-meta">2016 – 2019 · CGPA: 6.79</div>
+        </div>
+        <div class="edu-card">
+          <h3>ASP.NET Core Web API (.NET 5) – The Complete Guide</h3>
+          <div class="edu-sub">Udemy Certification</div>
+          <div class="edu-meta">May 2022</div>
+        </div>
+        <div class="edu-card">
+          <h3>C# Basics for Beginners: Learn C# Fundamentals</h3>
+          <div class="edu-sub">Udemy Certification</div>
+          <div class="edu-meta">March 2022</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="contact-box">
+        <h2>Let's build something <span class="gradient-text">scalable together</span></h2>
+        <p>I'm currently open to .NET Backend / Software Development Engineer roles. Feel free to reach out for opportunities or a quick chat.</p>
+        <div class="contact-links">
+          <a href="mailto:karnikapanoriya1@gmail.com" class="btn btn-primary">Email Me</a>
+          <a href="https://www.linkedin.com/in/karnika-panoriya" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn ↗</a>
+          <a href="https://github.com/Karnikapanoriya" target="_blank" rel="noopener" class="btn btn-secondary">GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Karnika Panoriya · Built in Bhopal, India
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navMenu = document.getElementById('navMenu');
+    menuBtn.addEventListener('click', () => {
+      navMenu.classList.toggle('open');
+    });
+    navMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navMenu.classList.remove('open'));
+    });
+  </script>
+</body>
+</html>
