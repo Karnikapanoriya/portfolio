@@ -108,7 +108,7 @@
       color: var(--ink-muted);
       font-weight: 500;
       position: relative;
-      transition: color 0.2s;
+      transition: color 0.35s ease;
     }
     nav a:hover, nav a.active { color: #fff; }
     .nav-cta {
@@ -118,7 +118,7 @@
       background: rgba(255, 255, 255, 0.03);
       color: #fff !important;
       font-weight: 500 !important;
-      transition: all 0.2s ease !important;
+      transition: all 0.35s ease !important;
     }
     .nav-cta:hover {
       border-color: var(--accent);
@@ -134,11 +134,11 @@
       cursor: pointer;
     }
 
-    /* ===== HERO STAGGERED SMOOTH ENTRANCE (DIRECT OPEN) ===== */
+    /* ===== HERO SLOWER, SMOOTHER STAGGERED ENTRANCE ===== */
     .hero-item {
       opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(24px);
+      transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1), transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .hero-item.show {
       opacity: 1;
@@ -146,9 +146,9 @@
     }
     .hero-photo-reveal {
       opacity: 0;
-      transform: scale(0.92) translateY(18px);
-      filter: blur(6px);
-      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), filter 0.95s ease;
+      transform: scale(0.92) translateY(22px);
+      filter: blur(7px);
+      transition: opacity 1.35s cubic-bezier(0.22, 1, 0.36, 1), transform 1.35s cubic-bezier(0.22, 1, 0.36, 1), filter 1.35s ease;
     }
     .hero-photo-reveal.show {
       opacity: 1;
@@ -157,33 +157,33 @@
     }
     .badge-pop {
       opacity: 0;
-      transform: translateY(12px) scale(0.92);
-      transition: opacity 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform: translateY(14px) scale(0.92);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .badge-pop.show {
       opacity: 1;
       transform: translateY(0) scale(1);
     }
 
-    /* ===== DYNAMIC SCROLL REVEAL ANIMATIONS ===== */
+    /* ===== SLOWER DYNAMIC SCROLL REVEAL ANIMATIONS ===== */
     .reveal {
       opacity: 0;
-      transform: translateY(34px) scale(0.98);
-      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(36px) scale(0.98);
+      transition: opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1), transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .reveal.show { opacity: 1; transform: translateY(0) scale(1); }
 
     .reveal-left {
       opacity: 0;
-      transform: translateX(-32px);
-      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateX(-34px);
+      transition: opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1), transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .reveal-left.show { opacity: 1; transform: translateX(0); }
 
     .reveal-right {
       opacity: 0;
-      transform: translateX(32px);
-      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateX(34px);
+      transition: opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1), transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .reveal-right.show { opacity: 1; transform: translateX(0); }
 
@@ -213,11 +213,11 @@
       border-radius: 50%;
       background: var(--accent);
       box-shadow: 0 0 10px var(--accent);
-      animation: pulse 2s infinite;
+      animation: pulse 3s infinite;
     }
     @keyframes pulse {
       0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.65); }
-      70% { box-shadow: 0 0 0 8px rgba(56, 189, 248, 0); }
+      70% { box-shadow: 0 0 0 9px rgba(56, 189, 248, 0); }
       100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
     }
     .hero h1 {
@@ -239,7 +239,7 @@
       min-height: 34px;
       margin-bottom: 18px;
     }
-    .typing-cursor { animation: blink 1s step-end infinite; }
+    .typing-cursor { animation: blink 1.2s step-end infinite; }
     @keyframes blink { 50% { opacity: 0; } }
 
     .hero p {
@@ -258,7 +258,7 @@
       font-weight: 600;
       font-size: 0.92rem;
       cursor: pointer;
-      transition: all 0.25s ease;
+      transition: all 0.4s ease;
     }
     .btn-primary {
       background: rgba(255, 255, 255, 0.04);
@@ -288,7 +288,7 @@
       border: 1px solid var(--border);
       display: flex; align-items: center; justify-content: center;
       color: var(--ink-soft);
-      transition: all 0.25s ease;
+      transition: all 0.35s ease;
     }
     .hero-socials a:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
 
@@ -301,7 +301,7 @@
       background: linear-gradient(135deg, rgba(255,255,255,0.28), var(--accent), rgba(14,116,144,0.6), rgba(255,255,255,0.18));
       box-shadow: 0 24px 65px rgba(0, 0, 0, 0.65);
       position: relative;
-      animation: floatY 5.5s ease-in-out infinite;
+      animation: floatY 8s ease-in-out infinite;
     }
     @keyframes floatY {
       0%, 100% { transform: translateY(0); }
@@ -346,7 +346,7 @@
       padding: 26px 20px;
       text-align: center;
       border-right: 1px solid var(--border);
-      transition: background 0.25s ease;
+      transition: background 0.4s ease;
     }
     .stat-card:last-child { border-right: none; }
     .stat-card:hover { background: rgba(56, 189, 248, 0.05); }
@@ -408,7 +408,7 @@
       font-weight: 600;
       color: #f1f5f9;
       display: flex; align-items: center; gap: 10px;
-      transition: transform 0.2s, border-color 0.2s;
+      transition: transform 0.35s ease, border-color 0.35s ease;
     }
     .highlight-item:hover { border-color: var(--border-glow); transform: translateX(4px); }
     .highlight-item i {
@@ -430,7 +430,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 30px;
-      transition: all 0.25s ease;
+      transition: all 0.4s ease;
     }
     .exp-card:hover { border-color: var(--border-glow); transform: translateY(-4px); }
     .exp-role { font-size: 1.22rem; font-weight: 700; color: #fff; }
@@ -472,8 +472,8 @@
       background: rgba(255, 255, 255, 0.02);
       border: 1px solid transparent;
       opacity: 0;
-      transform: translateY(18px) scale(0.95);
-      transition: opacity 0.45s ease, transform 0.45s ease, background 0.25s ease, border-color 0.25s ease;
+      transform: translateY(20px) scale(0.95);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease, border-color 0.35s ease;
     }
     .skill-item.show { opacity: 1; transform: translateY(0) scale(1); }
     .skill-item:hover {
@@ -492,7 +492,7 @@
     }
     .skill-item span { font-size: 0.8rem; font-weight: 600; color: var(--ink-soft); }
 
-    /* ===== PROJECTS (SMOOTH, SLOWER STAGGERED ENTRANCE) ===== */
+    /* ===== PROJECTS (RELAXED, CINEMATIC STAGGERED ENTRANCE) ===== */
     .filter-row { display: flex; flex-wrap: wrap; gap: 8px; }
     .filter-btn {
       padding: 7px 16px;
@@ -502,7 +502,7 @@
       color: var(--ink-muted);
       font-size: 0.82rem; font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.35s ease;
     }
     .filter-btn.active, .filter-btn:hover {
       background: var(--accent-soft);
@@ -522,12 +522,12 @@
       border-radius: var(--radius);
       overflow: hidden;
       opacity: 0;
-      transform: translateY(42px) scale(0.96);
+      transform: translateY(44px) scale(0.96);
       transition:
-        opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.35s ease,
-        border-color 0.35s ease;
+        opacity 1.35s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 1.35s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.45s ease,
+        border-color 0.45s ease;
       transform-style: preserve-3d;
       display: flex;
       flex-direction: column;
@@ -555,7 +555,7 @@
       position: absolute; inset: 0;
       background: linear-gradient(120deg, transparent 30%, rgba(56, 189, 248, 0.14) 50%, transparent 70%);
       transform: translateX(-100%);
-      transition: transform 0.7s ease;
+      transition: transform 1.1s ease;
     }
     .proj-card:hover .proj-banner::after { transform: translateX(100%); }
 
@@ -609,6 +609,7 @@
       color: #fff;
       font-family: inherit;
       outline: none;
+      transition: border-color 0.35s ease;
     }
     .contact-form input:focus, .contact-form textarea:focus { border-color: var(--accent); }
     .contact-form textarea { min-height: 104px; resize: vertical; }
@@ -690,7 +691,7 @@
   </header>
 
   <main class="container">
-    <!-- Hero (Direct Open with Smooth Staggered Entrance) -->
+    <!-- Hero (Direct Open with Slower, Smooth Staggered Entrance) -->
     <section id="home" class="hero">
       <div>
         <div class="status-chip hero-item">
@@ -1009,27 +1010,27 @@
   <button id="topBtn" aria-label="Scroll to top">↑</button>
 
   <script>
-    // Direct Page Open -> Immediate Smooth Staggered Hero Entrance
+    // Direct Page Open -> Slower, Smooth Staggered Hero Entrance
     window.addEventListener('DOMContentLoaded', () => {
       document.querySelectorAll('.hero-item').forEach((el, idx) => {
-        setTimeout(() => el.classList.add('show'), 80 + idx * 120);
+        setTimeout(() => el.classList.add('show'), 140 + idx * 190);
       });
       setTimeout(() => {
         document.querySelector('.hero-photo-reveal').classList.add('show');
-      }, 220);
+      }, 340);
       setTimeout(() => {
         document.querySelector('.badge-pop').classList.add('show');
-      }, 780);
+      }, 1150);
     });
 
-    // Dynamic Scroll Reveal Observer (Sections & Skills)
+    // Dynamic Scroll Reveal Observer (Slower, Calmer Sections, Skills & Counters)
     const scrollObs = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('show');
           if (entry.target.classList.contains('skills-card')) {
             entry.target.querySelectorAll('.skill-item').forEach((item, idx) => {
-              setTimeout(() => item.classList.add('show'), idx * 50);
+              setTimeout(() => item.classList.add('show'), idx * 80);
             });
           }
           entry.target.querySelectorAll('.stat-val').forEach(el => {
@@ -1038,12 +1039,12 @@
             const target = +el.dataset.target;
             const suffix = el.dataset.suffix || '';
             let cur = 0;
-            const step = Math.max(1, Math.ceil(target / 35));
+            const step = Math.max(1, Math.ceil(target / 40));
             const t = setInterval(() => {
               cur = Math.min(target, cur + step);
               el.textContent = cur + suffix;
               if (cur >= target) clearInterval(t);
-            }, 30);
+            }, 55);
           });
         }
       });
@@ -1053,13 +1054,13 @@
       if (!el.closest('#home')) scrollObs.observe(el);
     });
 
-    // Slower Staggered Reveal for Project Cards
+    // Relaxed Staggered Reveal for Project Cards
     const projObs = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           const cards = entry.target.querySelectorAll('.proj-card');
           cards.forEach((card, idx) => {
-            setTimeout(() => card.classList.add('show'), idx * 240);
+            setTimeout(() => card.classList.add('show'), idx * 340);
           });
           projObs.unobserve(entry.target);
         }
@@ -1090,7 +1091,7 @@
     });
     topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-    // Typing Effect
+    // Slower, Natural Typing Effect
     const roles = [
       ".NET Full Stack Developer",
       "ASP.NET Core & Angular Engineer",
@@ -1101,20 +1102,20 @@
     function type() {
       const w = roles[r];
       typedEl.textContent = w.slice(0, del ? --c : ++c);
-      if (!del && c === w.length) { del = true; return setTimeout(type, 1700); }
+      if (!del && c === w.length) { del = true; return setTimeout(type, 2400); }
       if (del && c === 0) { del = false; r = (r + 1) % roles.length; }
-      setTimeout(type, del ? 40 : 75);
+      setTimeout(type, del ? 60 : 105);
     }
     type();
 
-    // 3D Tilt Effect on Project Cards
+    // Gentle 3D Tilt Effect on Project Cards
     document.querySelectorAll('.tilt-card').forEach(card => {
       card.addEventListener('mousemove', e => {
         const rect = card.getBoundingClientRect();
         const x = e.clientX - rect.left;
         const y = e.clientY - rect.top;
-        const rotateX = ((y / rect.height) - 0.5) * -7;
-        const rotateY = ((x / rect.width) - 0.5) * 7;
+        const rotateX = ((y / rect.height) - 0.5) * -5;
+        const rotateY = ((x / rect.width) - 0.5) * 5;
         card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
       });
       card.addEventListener('mouseleave', () => {
