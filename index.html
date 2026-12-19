@@ -187,18 +187,36 @@
       cursor: pointer;
     }
 
-    /* Staggered Entrance */
-    .stagger {
+    /* ===== DYNAMIC SCROLL REVEAL ANIMATIONS ===== */
+    .reveal {
       opacity: 0;
-      transform: translateY(30px) scale(0.97);
-      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(36px) scale(0.97);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .stagger.show {
+    .reveal.show {
       opacity: 1;
       transform: translateY(0) scale(1);
     }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-34px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-left.show {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(34px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-right.show {
+      opacity: 1;
+      transform: translateX(0);
+    }
 
-    /* ===== HERO (ORIGINAL 2-COLUMN LAYOUT WITH PHOTO & TYPING) ===== */
+    /* ===== HERO ===== */
     .hero {
       padding: 62px 0 44px;
       display: grid;
@@ -405,6 +423,11 @@
       font-weight: 600;
       color: #f1f5f9;
       display: flex; align-items: center; gap: 10px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .highlight-item:hover {
+      border-color: var(--border-glow);
+      transform: translateX(4px);
     }
     .highlight-item i {
       width: 7px; height: 7px;
@@ -473,12 +496,18 @@
       border-radius: 14px;
       background: rgba(255, 255, 255, 0.025);
       border: 1px solid transparent;
-      transition: all 0.25s ease;
+      opacity: 0;
+      transform: translateY(18px) scale(0.95);
+      transition: opacity 0.45s ease, transform 0.45s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .skill-item.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
     }
     .skill-item:hover {
       background: rgba(59, 130, 246, 0.12);
       border-color: rgba(147, 197, 253, 0.45);
-      transform: translateY(-5px);
+      transform: translateY(-5px) scale(1.04);
       box-shadow: 0 10px 24px rgba(59, 130, 246, 0.18);
     }
     .skill-item img { width: 42px; height: 42px; object-fit: contain; }
@@ -492,63 +521,113 @@
     }
     .skill-item span { font-size: 0.8rem; font-weight: 600; color: var(--ink-soft); }
 
-    /* ===== PROJECTS ===== */
+    /* ===== PROJECTS (ORIGINAL BANNER + 3D TILT LOOK) ===== */
     .filter-row {
       display: flex; justify-content: center; flex-wrap: wrap;
-      gap: 10px; margin-bottom: 28px;
+      gap: 10px; margin-bottom: 32px;
     }
     .filter-btn {
-      padding: 7px 16px;
+      padding: 8px 18px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.03);
       color: var(--ink-soft);
-      font-size: 0.84rem; font-weight: 600;
+      font-size: 0.85rem; font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: all 0.25s ease;
     }
     .filter-btn.active, .filter-btn:hover {
       background: rgba(59, 130, 246, 0.18);
       color: #fff;
       border-color: var(--glow-ice);
+      box-shadow: 0 0 16px rgba(59, 130, 246, 0.22);
     }
+
     .projects-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
+      gap: 24px;
+      perspective: 1000px;
     }
     .proj-card {
       background: var(--card);
       backdrop-filter: blur(14px);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 26px;
-      transition: all 0.28s ease;
+      border-radius: 20px;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.3s ease, border-color 0.3s ease, opacity 0.6s ease;
+      transform-style: preserve-3d;
+      display: flex;
+      flex-direction: column;
     }
     .proj-card:hover {
       border-color: var(--border-glow);
-      transform: translateY(-4px);
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
     }
     .proj-card.hidden { display: none; }
+
+    .proj-banner {
+      height: 158px;
+      padding: 22px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    .proj-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 30%, rgba(147, 197, 253, 0.16) 50%, transparent 70%);
+      transform: translateX(-100%);
+      transition: transform 0.7s ease;
+    }
+    .proj-card:hover .proj-banner::after { transform: translateX(100%); }
+
+    .b-1 { background: linear-gradient(135deg, #061224, #1e3a8a); }
+    .b-2 { background: linear-gradient(135deg, #081826, #0369a1); }
+    .b-3 { background: linear-gradient(135deg, #0a101d, #1e293b); }
+    .b-4 { background: linear-gradient(135deg, #07132a, #1d4ed8); }
+
     .proj-cat {
       font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--glow-ice);
       font-weight: 700;
-      margin-bottom: 8px;
-      display: block;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 4px 10px;
+      border-radius: 999px;
+      width: fit-content;
     }
-    .proj-card h3 { font-size: 1.25rem; margin-bottom: 8px; }
-    .proj-card p { font-size: 0.9rem; color: var(--ink-muted); margin-bottom: 16px; }
-    .proj-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .proj-banner h3 {
+      font-size: 1.32rem;
+      font-weight: 700;
+    }
+    .proj-body {
+      padding: 20px 22px;
+    }
+    .proj-body p {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+    }
+    .proj-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding: 0 22px 22px;
+    }
     .proj-tag {
       font-size: 0.74rem;
-      padding: 4px 10px;
+      font-weight: 600;
+      padding: 4px 11px;
       border-radius: 6px;
-      border: 1px solid var(--border);
-      color: var(--ink-soft);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: #e2e8f0;
     }
 
     /* ===== CONTACT ===== */
@@ -663,8 +742,8 @@
 
   <main class="container">
     <!-- Hero -->
-    <section id="home" class="hero stagger">
-      <div>
+    <section id="home" class="hero">
+      <div class="reveal-left">
         <div class="status-chip">
           <span class="pulse-dot"></span>
           Open to .NET Full Stack Roles
@@ -693,7 +772,7 @@
         </div>
       </div>
 
-      <div class="hero-photo-wrap">
+      <div class="hero-photo-wrap reveal-right">
         <div class="photo-card">
           <div class="photo-inner">
             <img src="profile.png" alt="Karnika Panoriya" onerror="this.style.display='none'" />
@@ -707,7 +786,7 @@
     </section>
 
     <!-- Animated Counters -->
-    <div class="stats-strip stagger">
+    <div class="stats-strip reveal">
       <div class="stat-card">
         <div class="stat-val" data-target="4" data-suffix="+">0</div>
         <div class="stat-lbl">Years Experience</div>
@@ -727,12 +806,12 @@
     </div>
 
     <!-- About -->
-    <section id="about" class="stagger">
-      <div class="sec-head">
+    <section id="about">
+      <div class="sec-head reveal">
         <div class="sec-eyebrow">Who I Am</div>
         <h2>About Me</h2>
       </div>
-      <div class="about-box">
+      <div class="about-box reveal">
         <div>
           <p>
             I'm a .NET Full Stack Developer based in Bhopal who enjoys taking products from database design and clean APIs all the way to smooth, responsive user interfaces.
@@ -755,13 +834,13 @@
     </section>
 
     <!-- Experience -->
-    <section id="experience" class="stagger">
-      <div class="sec-head">
+    <section id="experience">
+      <div class="sec-head reveal">
         <div class="sec-eyebrow">Career</div>
         <h2>Experience</h2>
       </div>
       <div class="exp-grid">
-        <article class="exp-card">
+        <article class="exp-card reveal-left">
           <div class="exp-role">Software Developer</div>
           <div class="exp-comp">Asar Green Kabadi Pvt. Ltd. (The Kabadiwala) · Bhopal</div>
           <span class="exp-date">Jun 2023 – Present</span>
@@ -772,7 +851,7 @@
             <li>Clean Architecture, DDD, EF Core, Dapper, SQL Server &amp; Azure.</li>
           </ul>
         </article>
-        <article class="exp-card">
+        <article class="exp-card reveal-right">
           <div class="exp-role">Junior Software Developer</div>
           <div class="exp-comp">Potomac Technology · Indore</div>
           <span class="exp-date">Feb 2022 – Feb 2023</span>
@@ -787,12 +866,12 @@
     </section>
 
     <!-- Skills -->
-    <section id="skills" class="stagger">
-      <div class="sec-head">
+    <section id="skills">
+      <div class="sec-head reveal">
         <div class="sec-eyebrow">Tools &amp; Technologies</div>
         <h2>My Tech Stack</h2>
       </div>
-      <div class="skills-card">
+      <div class="skills-card reveal">
         <div class="skills-grid">
           <div class="skill-item">
             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg" alt="C#" />
@@ -870,53 +949,72 @@
       </div>
     </section>
 
-    <!-- Projects -->
-    <section id="projects" class="stagger">
-      <div class="sec-head">
+    <!-- Projects (Original Banner + 3D Tilt Look) -->
+    <section id="projects">
+      <div class="sec-head reveal">
         <div class="sec-eyebrow">Selected Work</div>
         <h2>Projects</h2>
       </div>
-      <div class="filter-row">
+      <div class="filter-row reveal">
         <button class="filter-btn active" data-filter="all">All</button>
         <button class="filter-btn" data-filter="fullstack">Full Stack</button>
         <button class="filter-btn" data-filter="backend">Microservices</button>
         <button class="filter-btn" data-filter="integrations">Integrations</button>
       </div>
       <div class="projects-grid">
-        <article class="proj-card" data-cat="backend">
-          <span class="proj-cat">Microservices</span>
-          <h3>The Kabadiwala &amp; Partner Platform</h3>
-          <p>Distributed backend services powering customer pickups and partner operations.</p>
+        <article class="proj-card tilt-card reveal" data-cat="backend">
+          <div class="proj-banner b-1">
+            <span class="proj-cat">Microservices</span>
+            <h3>The Kabadiwala &amp; Partner Platform</h3>
+          </div>
+          <div class="proj-body">
+            <p>Distributed backend services powering customer pickups and partner apps.</p>
+          </div>
           <div class="proj-tags">
             <span class="proj-tag">.NET 8</span>
             <span class="proj-tag">SQL Server</span>
             <span class="proj-tag">Azure</span>
           </div>
         </article>
-        <article class="proj-card" data-cat="integrations">
-          <span class="proj-cat">Integrations</span>
-          <h3>Payments &amp; Comms Hub</h3>
-          <p>Unified gateway for payments, cloud calling, SMS &amp; WhatsApp alerts.</p>
+
+        <article class="proj-card tilt-card reveal" data-cat="integrations">
+          <div class="proj-banner b-2">
+            <span class="proj-cat">Integrations</span>
+            <h3>Payments &amp; Comms Hub</h3>
+          </div>
+          <div class="proj-body">
+            <p>Unified layer for payments, cloud calling, SMS &amp; WhatsApp alerts.</p>
+          </div>
           <div class="proj-tags">
             <span class="proj-tag">Razorpay</span>
             <span class="proj-tag">Exotel</span>
             <span class="proj-tag">Interakt</span>
           </div>
         </article>
-        <article class="proj-card" data-cat="backend">
-          <span class="proj-cat">Automation</span>
-          <h3>Deposit Refund System (DRS)</h3>
-          <p>Event-driven workers automating settlements and scheduled jobs.</p>
+
+        <article class="proj-card tilt-card reveal" data-cat="backend">
+          <div class="proj-banner b-3">
+            <span class="proj-cat">Automation</span>
+            <h3>Deposit Refund System (DRS)</h3>
+          </div>
+          <div class="proj-body">
+            <p>Event-driven background workers automating settlements and jobs.</p>
+          </div>
           <div class="proj-tags">
             <span class="proj-tag">Workers</span>
             <span class="proj-tag">Docker</span>
             <span class="proj-tag">Kubernetes</span>
           </div>
         </article>
-        <article class="proj-card" data-cat="fullstack">
-          <span class="proj-cat">Full Stack</span>
-          <h3>RSERVE Mortgage Platform</h3>
-          <p>Enterprise portal handling 300K+ US mortgage loan records.</p>
+
+        <article class="proj-card tilt-card reveal" data-cat="fullstack">
+          <div class="proj-banner b-4">
+            <span class="proj-cat">Full Stack</span>
+            <h3>RSERVE Mortgage Platform</h3>
+          </div>
+          <div class="proj-body">
+            <p>Enterprise portal for call center agents handling 300K+ loan records.</p>
+          </div>
           <div class="proj-tags">
             <span class="proj-tag">Angular</span>
             <span class="proj-tag">ASP.NET Core</span>
@@ -927,8 +1025,8 @@
     </section>
 
     <!-- Contact -->
-    <section id="contact" class="stagger">
-      <div class="contact-panel">
+    <section id="contact">
+      <div class="contact-panel reveal">
         <div class="contact-left">
           <h3>Let's connect &amp; build something great.</h3>
           <p>I'm open to new Full Stack .NET opportunities. Drop a message or reach out directly.</p>
@@ -954,14 +1052,49 @@
   <button id="topBtn" aria-label="Scroll to top">↑</button>
 
   <script>
-    // Intro Splash -> Staggered Opening Reveal
+    // Intro Splash -> Hero Reveal
     window.addEventListener('load', () => {
       setTimeout(() => {
         document.getElementById('introLoader').classList.add('hide');
-        document.querySelectorAll('.stagger').forEach((el, idx) => {
-          setTimeout(() => el.classList.add('show'), idx * 100);
+        document.querySelectorAll('#home .reveal-left, #home .reveal-right').forEach(el => {
+          el.classList.add('show');
         });
-      }, 1150);
+      }, 1100);
+    });
+
+    // Dynamic Scroll Reveal Observer (fires as you scroll)
+    const scrollObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+
+          // Stagger skill icons one-by-one when Skills card enters view
+          if (entry.target.classList.contains('skills-card')) {
+            entry.target.querySelectorAll('.skill-item').forEach((item, idx) => {
+              setTimeout(() => item.classList.add('show'), idx * 45);
+            });
+          }
+
+          // Animated counters when Stats Strip enters view
+          entry.target.querySelectorAll('.stat-val').forEach(el => {
+            if (el.dataset.done) return;
+            el.dataset.done = '1';
+            const target = +el.dataset.target;
+            const suffix = el.dataset.suffix || '';
+            let cur = 0;
+            const step = Math.max(1, Math.ceil(target / 35));
+            const t = setInterval(() => {
+              cur = Math.min(target, cur + step);
+              el.textContent = cur + suffix;
+              if (cur >= target) clearInterval(t);
+            }, 30);
+          });
+        }
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+      if (!el.closest('#home')) scrollObs.observe(el);
     });
 
     // Mobile Menu
@@ -1003,27 +1136,20 @@
     }
     type();
 
-    // Animated Counters on Scroll
-    const obs = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.querySelectorAll('.stat-val').forEach(el => {
-            if (el.dataset.done) return;
-            el.dataset.done = '1';
-            const target = +el.dataset.target;
-            const suffix = el.dataset.suffix || '';
-            let cur = 0;
-            const step = Math.max(1, Math.ceil(target / 35));
-            const t = setInterval(() => {
-              cur = Math.min(target, cur + step);
-              el.textContent = cur + suffix;
-              if (cur >= target) clearInterval(t);
-            }, 30);
-          });
-        }
+    // 3D Tilt Effect on Project Cards
+    document.querySelectorAll('.tilt-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const rotateX = ((y / rect.height) - 0.5) * -7;
+        const rotateY = ((x / rect.width) - 0.5) * 7;
+        card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
       });
-    }, { threshold: 0.2 });
-    document.querySelectorAll('.stats-strip').forEach(el => obs.observe(el));
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(900px) rotateX(0) rotateY(0) translateY(0)';
+      });
+    });
 
     // Project Filters
     const fBtns = document.querySelectorAll('.filter-btn');
