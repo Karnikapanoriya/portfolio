@@ -146,14 +146,12 @@
     }
     .hero-photo-reveal {
       opacity: 0;
-      transform: scale(0.92) translateY(22px);
-      filter: blur(7px);
-      transition: opacity 1.35s cubic-bezier(0.22, 1, 0.36, 1), transform 1.35s cubic-bezier(0.22, 1, 0.36, 1), filter 1.35s ease;
+      transform: translateY(16px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
     }
     .hero-photo-reveal.show {
       opacity: 1;
-      transform: scale(1) translateY(0);
-      filter: blur(0);
+      transform: translateY(0);
     }
     .badge-pop {
       opacity: 0;
@@ -292,33 +290,29 @@
     }
     .hero-socials a:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
 
-    /* Photo Card (Resized to reduce pixelation & keep crisp) */
+    /* Photo Card (Compact & clean rendering to prevent pixelation) */
     .hero-photo-wrap { display: flex; justify-content: flex-end; position: relative; }
     .photo-card {
-      width: 240px; height: 280px;
-      border-radius: 24px;
+      width: 210px;
+      height: 245px;
+      border-radius: 22px;
       padding: 2.5px;
       background: linear-gradient(135deg, rgba(255,255,255,0.28), var(--accent), rgba(14,116,144,0.6), rgba(255,255,255,0.18));
       box-shadow: 0 24px 65px rgba(0, 0, 0, 0.65);
       position: relative;
-      animation: floatY 8s ease-in-out infinite;
-    }
-    @keyframes floatY {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
     }
     .photo-inner {
       width: 100%; height: 100%;
-      border-radius: 21.5px;
+      border-radius: 19.5px;
       overflow: hidden;
       background: var(--card-solid);
     }
     .photo-inner img {
-      width: 100%; height: 100%;
+      width: 100%;
+      height: 100%;
       object-fit: cover;
       object-position: center top;
       display: block;
-      image-rendering: -webkit-optimize-contrast;
     }
     .float-badge {
       position: absolute;
